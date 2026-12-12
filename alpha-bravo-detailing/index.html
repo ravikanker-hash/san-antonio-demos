@@ -1,0 +1,1768 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alpha Bravo Detailing | Luxury Mobile Auto Detailing in San Antonio, TX</title>
+  <meta name="description" content="Showroom perfection delivered to your driveway in San Antonio, TX. 100% mobile auto detailing, paint correction, and 5-year ceramic coating by Alpha Bravo Detailing." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#09090b',
+            gold: {
+              400: '#fbbf24',
+              500: '#f59e0b',
+              600: '#d97706',
+            },
+          },
+          fontFamily: {
+            display: ['Outfit', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --obsidian: #09090b;
+      --glass-bg: rgba(255, 255, 255, 0.03);
+      --glass-border: rgba(255, 255, 255, 0.09);
+      --gold: #f59e0b;
+      --gold-bright: #fbbf24;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      background-color: #09090b;
+      color: #f4f4f5;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      color-scheme: dark;
+    }
+
+    /* Subtle Ambient 3D Grid & Gold Depth */
+    .ambient-grid {
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 64px 64px;
+    }
+
+    /* Dark Glassmorphism Surfaces */
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 24px 60px -15px rgba(0, 0, 0, 0.75);
+    }
+
+    .glass-nav {
+      background: rgba(9, 9, 11, 0.72);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    /* Metallic Gold Text & Buttons */
+    .text-gold-gradient {
+      background: linear-gradient(135deg, #fde68a 0%, #f59e0b 48%, #b45309 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 55%, #d97706 100%);
+      color: #09090b;
+      box-shadow: 0 0 28px rgba(245, 158, 11, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, filter 0.25s ease;
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 42px rgba(245, 158, 11, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+      filter: brightness(1.06);
+    }
+
+    .btn-gold:active {
+      transform: translateY(0);
+    }
+
+    /* 3D Perspective Service Cards */
+    .tilt-scene {
+      perspective: 1200px;
+    }
+
+    .card-3d {
+      position: relative;
+      background: rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transform-style: preserve-3d;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.35s ease;
+      will-change: transform;
+    }
+
+    .card-3d::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(
+        420px circle at var(--mx, 50%) var(--my, 50%),
+        rgba(245, 158, 11, 0.16),
+        transparent 60%
+      );
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+
+    .card-3d:hover::before {
+      opacity: 1;
+    }
+
+    .card-3d:hover {
+      border-color: rgba(245, 158, 11, 0.45);
+      box-shadow: 0 28px 65px -18px rgba(0, 0, 0, 0.85), 0 0 35px -10px rgba(245, 158, 11, 0.24);
+    }
+
+    .card-3d-featured {
+      border-color: rgba(245, 158, 11, 0.45);
+      background: linear-gradient(180deg, rgba(245, 158, 11, 0.08) 0%, rgba(255, 255, 255, 0.03) 55%);
+      box-shadow: 0 24px 60px -15px rgba(0, 0, 0, 0.85), 0 0 40px -12px rgba(245, 158, 11, 0.22);
+    }
+
+    .card-3d-depth {
+      transform: translateZ(24px);
+    }
+
+    /* Price Switcher Animation */
+    @keyframes pricePop {
+      0% {
+        transform: scale(0.92);
+        opacity: 0.4;
+      }
+      60% {
+        transform: scale(1.06);
+        opacity: 1;
+      }
+      100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    .price-animate {
+      display: inline-block;
+      animation: pricePop 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Confirmation Card Entrance */
+    @keyframes confirmReveal {
+      0% {
+        opacity: 0;
+        transform: translateY(18px) scale(0.97);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .confirm-animate {
+      animation: confirmReveal 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Hero Parallax Subtle Float */
+    @keyframes floatSlow {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-6px);
+      }
+    }
+
+    .float-slow {
+      animation: floatSlow 5s ease-in-out infinite;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #09090b;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #27272a;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #f59e0b;
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-zinc-100 antialiased selection:bg-amber-500 selection:text-zinc-950">
+
+  <!-- Ambient Top Glows -->
+  <div class="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
+    <div class="absolute -top-40 left-1/2 h-[520px] w-[780px] -translate-x-1/2 rounded-full bg-amber-500/10 blur-[140px]"></div>
+    <div class="absolute bottom-0 right-0 h-[420px] w-[420px] rounded-full bg-amber-600/5 blur-[130px]"></div>
+  </div>
+
+  <!-- 1. GLASSMORPHIC STICKY NAVBAR -->
+  <header id="navbar" class="glass-nav fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
+      <!-- Brand Logo -->
+      <a href="#top" class="group flex items-center gap-3 focus:outline-none">
+        <div class="flex h-10 w-10 items-center justify-center rounded-xl border border-amber-500/40 bg-amber-500/10 shadow-[0_0_20px_rgba(245,158,11,0.25)] transition-transform duration-300 group-hover:scale-105">
+          <svg class="h-5 w-5 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L4 7v10l8 5 8-5V7l-8-5z" />
+            <path d="M12 22V12" />
+            <path d="M20 7l-8 5-8-5" />
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-display text-base font-extrabold tracking-wide text-white sm:text-lg">Alpha Bravo Detailing</span>
+          <span class="text-[10px] font-semibold uppercase tracking-[0.22em] text-amber-400/90">Mobile Auto Studio</span>
+        </div>
+      </a>
+
+      <!-- Desktop Links -->
+      <nav class="hidden items-center gap-8 md:flex" aria-label="Primary Navigation">
+        <a href="#services" class="text-sm font-medium text-zinc-300 transition-colors hover:text-amber-400">Packages</a>
+        <a href="#gallery" class="text-sm font-medium text-zinc-300 transition-colors hover:text-amber-400">Gallery</a>
+        <a href="#booking" class="text-sm font-medium text-zinc-300 transition-colors hover:text-amber-400">Get Quote</a>
+        <a href="#reviews" class="text-sm font-medium text-zinc-300 transition-colors hover:text-amber-400">Reviews</a>
+      </nav>
+
+      <!-- Desktop CTA & Mobile Toggle -->
+      <div class="flex items-center gap-3">
+        <a href="tel:(931) 374-0508" class="hidden items-center gap-1.5 text-xs font-semibold text-zinc-300 transition-colors hover:text-amber-400 lg:inline-flex">
+          <svg class="h-3.5 w-3.5 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+          </svg>
+          (931) 374-0508
+        </a>
+        <a href="#booking" class="btn-gold rounded-full px-5 py-2.5 font-display text-xs font-bold uppercase tracking-wider sm:text-sm">
+          Book Now
+        </a>
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-zinc-200 transition-colors hover:border-amber-500/50 hover:text-amber-400 md:hidden"
+          aria-label="Toggle Menu"
+          aria-expanded="false"
+        >
+          <svg id="menu-icon-open" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <svg id="menu-icon-close" class="hidden h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden border-t border-white/10 bg-zinc-950/95 px-4 pb-6 pt-4 backdrop-blur-2xl md:hidden">
+      <div class="flex flex-col space-y-2">
+        <a href="#services" class="mobile-nav-link rounded-xl px-4 py-3 text-base font-medium text-zinc-200 transition-colors hover:bg-white/5 hover:text-amber-400">Packages & Pricing</a>
+        <a href="#gallery" class="mobile-nav-link rounded-xl px-4 py-3 text-base font-medium text-zinc-200 transition-colors hover:bg-white/5 hover:text-amber-400">Transformation Gallery</a>
+        <a href="#booking" class="mobile-nav-link rounded-xl px-4 py-3 text-base font-medium text-zinc-200 transition-colors hover:bg-white/5 hover:text-amber-400">Calculate Quote</a>
+        <a href="#reviews" class="mobile-nav-link rounded-xl px-4 py-3 text-base font-medium text-zinc-200 transition-colors hover:bg-white/5 hover:text-amber-400">Client Reviews</a>
+        <div class="pt-3">
+          <a href="tel:(931) 374-0508" class="flex items-center justify-center gap-2 rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm font-semibold text-amber-300">
+            Call/Text (931) 374-0508
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="relative z-10">
+
+    <!-- 2. CINEMATIC HERO SECTION -->
+    <section class="relative flex min-h-screen items-center overflow-hidden pt-20 pb-16">
+      <!-- Hero Background Image -->
+      <div class="absolute inset-0 z-0">
+        <img
+          src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=2000&q=85"
+          alt="Glossy black luxury sports sedan detailed to showroom perfection"
+          class="h-full w-full object-cover object-center scale-105"
+        />
+        <!-- Multi-layered Obsidian Dark Gradient Overlay -->
+        <div class="absolute inset-0 bg-gradient-to-b from-obsidian/85 via-obsidian/70 to-obsidian"></div>
+        <div class="absolute inset-0 bg-gradient-to-r from-obsidian via-obsidian/80 to-transparent"></div>
+        <div class="ambient-grid absolute inset-0 opacity-40"></div>
+      </div>
+
+      <div class="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl">
+          <!-- 5-Star Google Review Badge -->
+          <div class="float-slow mb-6 inline-flex flex-wrap items-center gap-3 rounded-full border border-amber-500/30 bg-white/[0.04] px-4 py-2 backdrop-blur-xl shadow-[0_0_30px_rgba(245,158,11,0.12)]">
+            <div class="flex items-center gap-1 text-amber-400" aria-label="5 out of 5 stars">
+              <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            </div>
+            <span class="text-xs font-semibold tracking-wide text-zinc-200">
+              <strong class="text-white">5.0 Rated</strong> • Premier Mobile Detailing &amp; Ceramic Coating
+            </span>
+          </div>
+
+          <!-- Bold Headline -->
+          <h1 class="font-display text-4xl font-black leading-[1.06] tracking-tight text-white sm:text-5xl md:text-6xl lg:text-[4.25rem]">
+            Showroom Perfection Delivered to Your Driveway in
+            <span class="text-gold-gradient">San Antonio, TX</span>
+          </h1>
+
+          <p class="mt-6 max-w-2xl text-base leading-relaxed text-zinc-300 sm:text-lg">
+            Concours-grade exterior decontamination, deep cabin restoration, and multi-year ceramic protection—performed at your home or office. We bring deionized water, quiet power, and studio-grade lighting.
+          </p>
+
+          <!-- Hero CTA Buttons -->
+          <div class="mt-9 flex flex-col gap-4 sm:flex-row sm:items-center">
+            <a href="#services" class="btn-gold inline-flex items-center justify-center gap-2.5 rounded-full px-8 py-4 font-display text-sm font-bold uppercase tracking-wider sm:text-base">
+              <span>Calculate My Quote</span>
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            </a>
+            <a href="tel:(931) 374-0508" class="glass-panel inline-flex items-center justify-center gap-2.5 rounded-full px-8 py-4 font-display text-sm font-semibold text-white transition-all duration-300 hover:border-amber-500/50 hover:bg-white/[0.06] sm:text-base">
+              <svg class="h-4 w-4 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+              </svg>
+              <span>Call/Text (931) 374-0508</span>
+            </a>
+          </div>
+
+          <!-- Hero Luxury Telemetry Strip -->
+          <div class="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 max-w-2xl">
+            <div class="glass-panel rounded-2xl px-4 py-3.5">
+              <p class="font-display text-xl font-bold text-amber-400 sm:text-2xl">100%</p>
+              <p class="text-xs text-zinc-400">Water & Power Onboard</p>
+            </div>
+            <div class="glass-panel rounded-2xl px-4 py-3.5">
+              <p class="font-display text-xl font-bold text-white sm:text-2xl">7 AM – 7 PM</p>
+              <p class="text-xs text-zinc-400">Daily Mobile Dispatch</p>
+            </div>
+            <div class="glass-panel col-span-2 rounded-2xl px-4 py-3.5 sm:col-span-1">
+              <p class="font-display text-xl font-bold text-white sm:text-2xl">Insured</p>
+              <p class="text-xs text-zinc-400">Certified Detailers</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 & 4. VEHICLE SIZE PRICE SWITCHER + 3D HOVER GLASS SERVICE CARDS -->
+    <section id="services" class="relative py-20 sm:py-28">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <!-- Section Heading -->
+        <div class="reveal mx-auto max-w-2xl text-center">
+          <span class="inline-block rounded-full border border-amber-500/30 bg-amber-500/10 px-4 py-1 text-xs font-bold uppercase tracking-[0.2em] text-amber-400">
+            Transparent Mobile Pricing
+          </span>
+          <h2 class="mt-4 font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-5xl">
+            Select Your Vehicle Size
+          </h2>
+          <p class="mt-3 text-sm text-zinc-400 sm:text-base">
+            Tap your vehicle class below to dynamically update every detailing package with zero hidden fees.
+          </p>
+        </div>
+
+        <!-- 3. INTERACTIVE VEHICLE SIZE PRICE SWITCHER -->
+        <div class="reveal mt-10 flex justify-center">
+          <div
+            id="vehicle-switcher"
+            role="group"
+            aria-label="Vehicle Size Price Switcher"
+            class="glass-panel inline-flex w-full max-w-2xl flex-col gap-2 rounded-2xl p-2 sm:flex-row sm:rounded-full"
+          >
+            <button
+              type="button"
+              data-size="sedan"
+              data-surcharge="0"
+              data-label="Coupe / Sedan"
+              class="size-btn active flex-1 rounded-xl px-5 py-3.5 text-center transition-all duration-300 sm:rounded-full bg-gradient-to-r from-amber-400 to-amber-500 text-zinc-950 font-bold shadow-[0_0_24px_rgba(245,158,11,0.35)]"
+            >
+              <span class="block font-display text-sm sm:text-base">Coupe / Sedan</span>
+              <span class="block text-[11px] font-semibold opacity-80">Standard Rate (+$0)</span>
+            </button>
+
+            <button
+              type="button"
+              data-size="suv"
+              data-surcharge="30"
+              data-label="Mid-Size SUV"
+              class="size-btn flex-1 rounded-xl px-5 py-3.5 text-center transition-all duration-300 sm:rounded-full text-zinc-300 hover:bg-white/[0.05] hover:text-white"
+            >
+              <span class="block font-display text-sm sm:text-base">Mid-Size SUV</span>
+              <span class="block text-[11px] font-medium text-amber-400/90">+$30 Size Adjustment</span>
+            </button>
+
+            <button
+              type="button"
+              data-size="truck"
+              data-surcharge="50"
+              data-label="Large Truck / 3-Row SUV"
+              class="size-btn flex-1 rounded-xl px-5 py-3.5 text-center transition-all duration-300 sm:rounded-full text-zinc-300 hover:bg-white/[0.05] hover:text-white"
+            >
+              <span class="block font-display text-sm sm:text-base">Large Truck / 3-Row SUV</span>
+              <span class="block text-[11px] font-medium text-amber-400/90">+$50 Size Adjustment</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 4. 3D HOVER GLASS SERVICE CARDS -->
+        <div class="mt-14 grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-4">
+
+          <!-- Card 1: Express Wash ($99) -->
+          <div class="tilt-scene reveal">
+            <article class="card-3d flex h-full flex-col justify-between rounded-3xl p-7" data-tilt>
+              <div class="card-3d-depth">
+                <div class="flex items-center justify-between">
+                  <span class="rounded-lg border border-white/10 bg-white/[0.04] px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-zinc-400">
+                    Maintenance
+                  </span>
+                  <span class="text-xs font-medium text-zinc-400">~60 Mins</span>
+                </div>
+                <h3 class="mt-5 font-display text-2xl font-bold text-white">Express Wash</h3>
+                <p class="mt-2 text-sm leading-relaxed text-zinc-400">
+                  Swirl-free pH-neutral snow foam bath, deep wheel barrel wash, and ceramic spray gloss.
+                </p>
+
+                <div class="mt-6 flex items-baseline gap-2">
+                  <span class="service-price font-display text-4xl font-black tracking-tight text-white tabular-nums" data-base="99">$99</span>
+                  <span class="vehicle-tag text-xs font-medium text-amber-400">Coupe / Sedan</span>
+                </div>
+
+                <ul class="mt-6 space-y-2.5 border-t border-white/10 pt-5 text-xs text-zinc-300 sm:text-sm">
+                  <li class="flex items-center gap-2.5">
+                    <svg class="h-4 w-4 shrink-0 text-amber-400" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                    Spot-free DI water &amp; foam cannon
+                  </li>
+                  <li class="flex items-center gap-2.5">
+                    <svg class="h-4 w-4 shrink-0 text-amber-400" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                    Wheels, calipers &amp; satin tire dress
+                  </li>
+                  <li class="flex items-center gap-2.5">
+                    <svg class="h-4 w-4 shrink-0 text-amber-400" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                    Quick interior vacuum &amp; glass wipe
+                  </li>
+                </ul>
+              </div>
+
+              <button
+                type="button"
+                class="select-pkg-btn mt-8 w-full rounded-xl border border-white/15 bg-white/[0.04] py-3.5 font-display text-sm font-bold text-white transition-all hover:border-amber-500 hover:bg-amber-500 hover:text-zinc-950"
+                data-package="express"
+              >
+                Select Express Wash
+              </button>
+            </article>
+          </div>
+
+          <!-- Card 2: Interior Deep Clean ($179) -->
+          <div class="tilt-scene reveal">
+            <article class="card-3d flex h-full flex-col justify-between rounded-3xl p-7" data-tilt>
+              <div class="card-3d-depth">
+                <div class="flex items-center justify-between">
+                  <span class="rounded-lg border border-white/10 bg-white/[0.04] px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-zinc-400">
+                    Cabin Reset
+                  </span>
+                  <span class="text-xs font-medium text-zinc-400">~2.5 Hours</span>
+                </div>
+                <h3 class="mt-5 font-display text-2xl font-bold text-white">Interior Deep Clean</h3>
+                <p class="mt-2 text-sm leading-relaxed text-zinc-400">
+                  Surgical cabin sanitization with dry steam, hot-water extraction, and matte leather conditioning.
+                </p>
+
+                <div class="mt-6 flex items-baseline gap-2">
+                  <span class="service-price font-display text-4xl font-black tracking-tight text-white tabular-nums" data-base="179">$179</span>
+                  <span class="vehicle-tag text-xs font-medium text-amber-400">Coupe / Sedan</span>
+                </div>
+
+                <ul class="mt-6 space-y-2.5 border-t border-white/10 pt-5 text-xs text-zinc-300 sm:text-sm">
+                  <li class="flex items-center gap-2.5">
+                    <svg class="h-4 w-4 shrink-0 text-amber-400" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                    212°F steam sanitize vents &amp; console
+                  </li>
+                  <li class="flex items-center gap-2.5">
+                    <svg class="h-4 w-4 shrink-0 text-amber-400" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                    Carpet &amp; seat stain extraction
+                  </li>
+                  <li class="flex items-center gap-2.5">
+                    <svg class="h-4 w-4 shrink-0 text-amber-400" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                    OEM-matte UV leather &amp; trim balm
+                  </li>
+                </ul>
+              </div>
+
+              <button
+                type="button"
+                class="select-pkg-btn mt-8 w-full rounded-xl border border-white/15 bg-white/[0.04] py-3.5 font-display text-sm font-bold text-white transition-all hover:border-amber-500 hover:bg-amber-500 hover:text-zinc-950"
+                data-package="interior"
+              >
+                Select Interior Clean
+              </button>
+            </article>
+          </div>
+
+          <!-- Card 3: Full Detail & Wax ($249 - Most Popular Badge) -->
+          <div class="tilt-scene reveal">
+            <article class="card-3d card-3d-featured flex h-full flex-col justify-between rounded-3xl p-7" data-tilt>
+              <div class="card-3d-depth">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="rounded-full bg-gradient-to-r from-amber-400 to-amber-500 px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-zinc-950 shadow-[0_0_20px_rgba(245,158,11,0.45)]">
+                    Most Popular
+                  </span>
+                  <span class="text-xs font-medium text-amber-300/90">~4 Hours</span>
+                </div>
+                <h3 class="mt-5 font-display text-2xl font-bold text-white">Full Detail &amp; Wax</h3>
+                <p class="mt-2 text-sm leading-relaxed text-zinc-300">
+                  Complete inside-and-out restoration with clay bar decontamination and 6-month carnauba-SiO2 sealant.
+                </p>
+
+                <div class="mt-6 flex items-baseline gap-2">
+                  <span class="service-price font-display text-4xl font-black tracking-tight text-gold-gradient tabular-nums" data-base="249">$249</span>
+                  <span class="vehicle-tag text-xs font-medium text-amber-400">Coupe / Sedan</span>
+                </div>
+
+                <ul class="mt-6 space-y-2.5 border-t border-amber-500/20 pt-5 text-xs text-zinc-200 sm:text-sm">
+                  <li class="flex items-center gap-2.5">
+                    <svg class="h-4 w-4 shrink-0 text-amber-400" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                    Full Exterior + Interior Deep Clean
+                  </li>
+                  <li class="flex items-center gap-2.5">
+                    <svg class="h-4 w-4 shrink-0 text-amber-400" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                    Iron fallout &amp; clay bar treatment
+                  </li>
+                  <li class="flex items-center gap-2.5">
+                    <svg class="h-4 w-4 shrink-0 text-amber-400" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                    6-month hydrophobic wax sealant
+                  </li>
+                </ul>
+              </div>
+
+              <button
+                type="button"
+                class="select-pkg-btn btn-gold mt-8 w-full rounded-xl py-3.5 font-display text-sm font-bold uppercase tracking-wider"
+                data-package="full"
+              >
+                Select Full Detail
+              </button>
+            </article>
+          </div>
+
+          <!-- Card 4: 5-Year Ceramic Coating ($599) -->
+          <div class="tilt-scene reveal">
+            <article class="card-3d flex h-full flex-col justify-between rounded-3xl p-7" data-tilt>
+              <div class="card-3d-depth">
+                <div class="flex items-center justify-between">
+                  <span class="rounded-lg border border-amber-500/30 bg-amber-500/10 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-amber-400">
+                    Flagship Armor
+                  </span>
+                  <span class="text-xs font-medium text-zinc-400">~6 Hours</span>
+                </div>
+                <h3 class="mt-5 font-display text-2xl font-bold text-white">5-Year Ceramic Coating</h3>
+                <p class="mt-2 text-sm leading-relaxed text-zinc-400">
+                  Single-stage gloss enhancement polish locked in with 9H professional ceramic armor for relentless gloss.
+                </p>
+
+                <div class="mt-6 flex items-baseline gap-2">
+                  <span class="service-price font-display text-4xl font-black tracking-tight text-white tabular-nums" data-base="599">$599</span>
+                  <span class="vehicle-tag text-xs font-medium text-amber-400">Coupe / Sedan</span>
+                </div>
+
+                <ul class="mt-6 space-y-2.5 border-t border-white/10 pt-5 text-xs text-zinc-300 sm:text-sm">
+                  <li class="flex items-center gap-2.5">
+                    <svg class="h-4 w-4 shrink-0 text-amber-400" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                    1-step machine polish (75%+ swirl cut)
+                  </li>
+                  <li class="flex items-center gap-2.5">
+                    <svg class="h-4 w-4 shrink-0 text-amber-400" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                    5-Year 9H ceramic on paint &amp; trim
+                  </li>
+                  <li class="flex items-center gap-2.5">
+                    <svg class="h-4 w-4 shrink-0 text-amber-400" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                    Hydrophobic windshield &amp; wheel coat
+                  </li>
+                </ul>
+              </div>
+
+              <button
+                type="button"
+                class="select-pkg-btn mt-8 w-full rounded-xl border border-white/15 bg-white/[0.04] py-3.5 font-display text-sm font-bold text-white transition-all hover:border-amber-500 hover:bg-amber-500 hover:text-zinc-950"
+                data-package="ceramic"
+              >
+                Select 5-Year Ceramic
+              </button>
+            </article>
+          </div>
+        </div>
+
+        <!-- INTERACTIVE ADD-ONS BUILDER -->
+        <div id="addons-builder" class="reveal mt-10 glass-panel rounded-3xl border border-amber-500/25 p-6 sm:p-8">
+          <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-amber-400">Customize Your Package</span>
+              <h3 class="mt-1 font-display text-xl font-bold text-white sm:text-2xl">Interactive Add-Ons Builder</h3>
+              <p class="mt-1 text-xs text-zinc-400">Tap any specialty treatment below to include it in your live estimate &amp; reservation.</p>
+            </div>
+            <div class="flex items-center gap-4 rounded-2xl border border-amber-500/30 bg-black/50 px-5 py-3">
+              <div class="text-right">
+                <span class="block text-[10px] font-semibold uppercase tracking-wider text-zinc-400">Live Builder Total</span>
+                <span id="builder-summary-label" class="text-xs text-amber-300">Full Detail &amp; Wax • Coupe / Sedan</span>
+              </div>
+              <span id="builder-total" class="font-display text-2xl font-black text-gold-gradient tabular-nums sm:text-3xl">$249</span>
+            </div>
+          </div>
+
+          <div class="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
+            <button type="button" data-addon="sealant" data-price="49" data-label="Ceramic Sealant" class="addon-btn flex items-center justify-between rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3.5 text-left transition-all hover:border-amber-500/40">
+              <div>
+                <span class="block font-display text-sm font-bold text-white">Ceramic Sealant</span>
+                <span class="block text-[11px] text-zinc-400">6-month SiO2 hydrophobic gloss</span>
+              </div>
+              <span class="addon-badge rounded-full border border-amber-500/40 bg-amber-500/10 px-2.5 py-1 text-xs font-bold text-amber-300">+$49</span>
+            </button>
+
+            <button type="button" data-addon="pethair" data-price="39" data-label="Pet Hair Removal" class="addon-btn flex items-center justify-between rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3.5 text-left transition-all hover:border-amber-500/40">
+              <div>
+                <span class="block font-display text-sm font-bold text-white">Pet Hair Removal</span>
+                <span class="block text-[11px] text-zinc-400">Deep rubber-brush &amp; air extraction</span>
+              </div>
+              <span class="addon-badge rounded-full border border-amber-500/40 bg-amber-500/10 px-2.5 py-1 text-xs font-bold text-amber-300">+$39</span>
+            </button>
+
+            <button type="button" data-addon="engine" data-price="45" data-label="Engine Bay Detail" class="addon-btn flex items-center justify-between rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3.5 text-left transition-all hover:border-amber-500/40">
+              <div>
+                <span class="block font-display text-sm font-bold text-white">Engine Bay Detail</span>
+                <span class="block text-[11px] text-zinc-400">Safe degrease &amp; satin OEM dressing</span>
+              </div>
+              <span class="addon-badge rounded-full border border-amber-500/40 bg-amber-500/10 px-2.5 py-1 text-xs font-bold text-amber-300">+$45</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISUAL SERVICE GALLERY (Using the 3 Service Images) -->
+    <section id="gallery" class="relative py-16 sm:py-24">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="reveal flex flex-col justify-between gap-4 md:flex-row md:items-end">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-[0.22em] text-amber-400">Craftsmanship In Focus</span>
+            <h2 class="mt-2 font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+              Every Surface Treated Like Exotic Art
+            </h2>
+          </div>
+          <p class="max-w-md text-sm text-zinc-400">
+            From thick pH-balanced snow foam pre-soaks to mirror-depth ceramic curing—see what arrives at your driveway in San Antonio, TX.
+          </p>
+        </div>
+
+        <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
+          <!-- Gallery 1: Exterior Wash / Foam -->
+          <div class="tilt-scene reveal">
+            <div class="card-3d group relative overflow-hidden rounded-3xl" data-tilt>
+              <div class="aspect-[4/3] w-full overflow-hidden">
+                <img
+                  src="https://images.unsplash.com/photo-1750492786518-ab308a72603a?auto=format&fit=crop&w=1400&q=85"
+                  alt="Sports car covered in thick snow foam during exterior detailing wash"
+                  loading="lazy"
+                  class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
+                />
+              </div>
+              <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/35 to-transparent"></div>
+              <div class="absolute bottom-0 left-0 right-0 p-6 card-3d-depth">
+                <span class="inline-block rounded-full border border-amber-500/40 bg-obsidian/70 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-amber-400 backdrop-blur-md">
+                  Exterior Wash &amp; Foam
+                </span>
+                <h3 class="mt-2.5 font-display text-xl font-bold text-white">Thick Snow Foam Decontamination</h3>
+                <p class="mt-1 text-xs text-zinc-300">Encapsulates grit before a microfiber mitt ever touches your clear coat.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Gallery 2: Interior Detailing -->
+          <div class="tilt-scene reveal">
+            <div class="card-3d group relative overflow-hidden rounded-3xl" data-tilt>
+              <div class="aspect-[4/3] w-full overflow-hidden">
+                <img
+                  src="https://images.unsplash.com/photo-1780625645915-a1e3443ec9e4?auto=format&fit=crop&w=1400&q=85"
+                  alt="Luxury sports car interior carbon fiber and alcantara detailing"
+                  loading="lazy"
+                  class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
+                />
+              </div>
+              <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/35 to-transparent"></div>
+              <div class="absolute bottom-0 left-0 right-0 p-6 card-3d-depth">
+                <span class="inline-block rounded-full border border-amber-500/40 bg-obsidian/70 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-amber-400 backdrop-blur-md">
+                  Interior Detailing
+                </span>
+                <h3 class="mt-2.5 font-display text-xl font-bold text-white">Leather, Alcantara &amp; Carbon Care</h3>
+                <p class="mt-1 text-xs text-zinc-300">Zero greasy shine—only crisp, factory-fresh matte textures and sanitized air.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Gallery 3: Ceramic Coating / Gloss -->
+          <div class="tilt-scene reveal">
+            <div class="card-3d group relative overflow-hidden rounded-3xl" data-tilt>
+              <div class="aspect-[4/3] w-full overflow-hidden">
+                <img
+                  src="https://images.unsplash.com/photo-1771220647873-bae32781a63a?auto=format&fit=crop&w=1400&q=85"
+                  alt="Mirror-gloss black hypercar finish with ceramic coating reflection"
+                  loading="lazy"
+                  class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
+                />
+              </div>
+              <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/35 to-transparent"></div>
+              <div class="absolute bottom-0 left-0 right-0 p-6 card-3d-depth">
+                <span class="inline-block rounded-full border border-amber-500/40 bg-obsidian/70 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-amber-400 backdrop-blur-md">
+                  Ceramic Coating &amp; Gloss
+                </span>
+                <h3 class="mt-2.5 font-display text-xl font-bold text-white">Liquid-Glass 9H Mirror Finish</h3>
+                <p class="mt-1 text-xs text-zinc-300">Extreme UV resistance, self-cleaning water beading, and deep obsidian clarity.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- INTERACTIVE BEFORE & AFTER PAINT CORRECTION SLIDER -->
+        <div class="reveal mt-12 glass-panel rounded-3xl border border-amber-500/25 p-5 sm:p-8">
+          <div class="mb-5 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-amber-400">Paint Correction Showcase</span>
+              <h3 class="mt-1 font-display text-xl font-bold text-white sm:text-2xl">Drag to Compare: Swirl Marks vs. Mirror Gloss</h3>
+            </div>
+            <p class="text-xs text-zinc-400">Drag slider left or right with mouse or touch</p>
+          </div>
+
+          <div id="ba-container" class="relative aspect-[16/9] max-h-[440px] w-full select-none overflow-hidden rounded-2xl border border-white/10 touch-pan-y cursor-ew-resize">
+            <img
+              src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1600&q=85"
+              alt="After 1-step paint correction and 9H ceramic coating mirror gloss"
+              draggable="false"
+              class="absolute inset-0 h-full w-full object-cover"
+            />
+            <span class="pointer-events-none absolute right-4 top-4 z-10 rounded-full border border-amber-400/50 bg-black/75 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-amber-300 backdrop-blur-md">
+              After • Ceramic Gloss
+            </span>
+
+            <div id="ba-before-wrap" class="absolute inset-0 overflow-hidden" style="clip-path: inset(0 50% 0 0);">
+              <img
+                src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1600&q=85"
+                alt="Before paint correction showing dull oxidized clear coat"
+                draggable="false"
+                class="h-full w-full object-cover"
+                style="filter: brightness(0.62) contrast(0.82) saturate(0.45) blur(1px);"
+              />
+              <div class="pointer-events-none absolute inset-0 opacity-35" style="background-image: repeating-radial-gradient(circle at 35% 45%, rgba(255,255,255,0.18) 0 1px, transparent 1px 9px);"></div>
+              <span class="pointer-events-none absolute left-4 top-4 z-10 rounded-full border border-white/20 bg-black/75 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-zinc-300 backdrop-blur-md">
+                Before • Swirls &amp; Haze
+              </span>
+            </div>
+
+            <div id="ba-divider" class="pointer-events-none absolute bottom-0 top-0 z-20 w-0.5 bg-amber-400 shadow-[0_0_15px_rgba(245,158,11,0.8)]" style="left: 50%;">
+              <div class="absolute left-1/2 top-1/2 flex h-10 w-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-amber-300 bg-obsidian text-amber-400 shadow-lg">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 9l-4 3 4 3M16 9l4 3-4 3" />
+                </svg>
+              </div>
+            </div>
+
+            <input id="ba-range" type="range" min="5" max="95" value="50" aria-label="Before and after comparison slider" class="absolute inset-0 z-30 h-full w-full cursor-ew-resize opacity-0" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. INTERACTIVE QUOTE & BOOKING FORM -->
+    <section id="booking" class="relative py-20 sm:py-28">
+      <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+        <div class="reveal glass-panel relative overflow-hidden rounded-[2rem] border border-amber-500/20 p-6 sm:p-10 lg:p-12">
+          <!-- Subtle Corner Glow -->
+          <div class="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-amber-500/15 blur-[90px]" aria-hidden="true"></div>
+
+          <div class="relative z-10 grid grid-cols-1 gap-10 lg:grid-cols-12">
+            <!-- Left Summary Column -->
+            <div class="flex flex-col justify-between lg:col-span-5">
+              <div>
+                <span class="inline-block rounded-full border border-amber-500/30 bg-amber-500/10 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.2em] text-amber-400">
+                  Instant Mobile Dispatch
+                </span>
+                <h2 class="mt-4 font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+                  Lock In Your Driveway Detail
+                </h2>
+                <p class="mt-3 text-sm leading-relaxed text-zinc-400">
+                  Reserve your preferred date in San Antonio, TX in under 60 seconds. No upfront payment required—pay only after your final walk-around inspection.
+                </p>
+              </div>
+
+              <!-- Live Estimate Card -->
+              <div class="mt-8 rounded-2xl border border-amber-500/25 bg-black/40 p-6 backdrop-blur-xl">
+                <div class="flex items-center justify-between text-xs uppercase tracking-wider text-zinc-400">
+                  <span>Live Quote Estimate</span>
+                  <span class="font-semibold text-amber-400">Mobile Included</span>
+                </div>
+                <div class="mt-3 flex items-baseline justify-between">
+                  <div>
+                    <p id="summary-pkg-name" class="font-display text-lg font-bold text-white">Full Detail &amp; Wax</p>
+                    <p id="summary-vehicle-name" class="text-xs text-zinc-400">Coupe / Sedan (+$0)</p>
+                    <p id="summary-addons-name" class="mt-1 text-[11px] text-amber-300/90">Add-ons: None</p>
+                  </div>
+                  <div class="text-right">
+                    <span id="summary-total" class="font-display text-3xl font-black text-gold-gradient tabular-nums">$249</span>
+                  </div>
+                </div>
+                <div class="mt-4 border-t border-white/10 pt-3 text-[11px] text-zinc-400 flex items-center gap-2">
+                  <svg class="h-4 w-4 text-amber-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                  We bring spot-free water, power &amp; lighting to San Antonio, TX.
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Form / Confirmation Column -->
+            <div class="lg:col-span-7">
+              <!-- Booking Form -->
+              <form id="booking-form" class="space-y-5" novalidate>
+                <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                  <!-- Vehicle Type -->
+                  <div>
+                    <label for="form-vehicle" class="mb-2 block text-xs font-semibold uppercase tracking-wider text-zinc-300">
+                      Vehicle Type
+                    </label>
+                    <select
+                      id="form-vehicle"
+                      name="vehicle"
+                      class="w-full rounded-xl border border-white/10 bg-zinc-900/90 px-4 py-3.5 text-sm text-white outline-none transition-colors focus:border-amber-500 focus:ring-1 focus:ring-amber-500"
+                    >
+                      <option value="sedan">Coupe / Sedan (+$0)</option>
+                      <option value="suv">Mid-Size SUV (+$30)</option>
+                      <option value="truck">Large Truck / 3-Row SUV (+$50)</option>
+                    </select>
+                  </div>
+
+                  <!-- Package -->
+                  <div>
+                    <label for="form-package" class="mb-2 block text-xs font-semibold uppercase tracking-wider text-zinc-300">
+                      Detailing Package
+                    </label>
+                    <select
+                      id="form-package"
+                      name="package"
+                      class="w-full rounded-xl border border-white/10 bg-zinc-900/90 px-4 py-3.5 text-sm text-white outline-none transition-colors focus:border-amber-500 focus:ring-1 focus:ring-amber-500"
+                    >
+                      <option value="express">Express Wash ($99 base)</option>
+                      <option value="interior">Interior Deep Clean ($179 base)</option>
+                      <option value="full" selected>Full Detail &amp; Wax ($249 base)</option>
+                      <option value="ceramic">5-Year Ceramic Coating ($599 base)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                  <div>
+                    <label for="form-date" class="mb-2 block text-xs font-semibold uppercase tracking-wider text-zinc-300">
+                      Preferred Date
+                    </label>
+                    <input
+                      id="form-date"
+                      name="date"
+                      type="date"
+                      required
+                      class="w-full rounded-xl border border-white/10 bg-zinc-900/90 px-4 py-3.5 text-sm text-white outline-none transition-colors focus:border-amber-500 focus:ring-1 focus:ring-amber-500"
+                    />
+                  </div>
+
+                  <div>
+                    <label for="form-address" class="mb-2 block text-xs font-semibold uppercase tracking-wider text-zinc-300">
+                      Service Address or ZIP Code
+                    </label>
+                    <input
+                      id="form-address"
+                      name="address"
+                      type="text"
+                      placeholder="123 Main St or ZIP Code"
+                      required
+                      class="w-full rounded-xl border border-white/10 bg-zinc-900/90 px-4 py-3.5 text-sm text-white placeholder-zinc-500 outline-none transition-colors focus:border-amber-500 focus:ring-1 focus:ring-amber-500"
+                    />
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                  <!-- Name -->
+                  <div>
+                    <label for="form-name" class="mb-2 block text-xs font-semibold uppercase tracking-wider text-zinc-300">
+                      Full Name
+                    </label>
+                    <input
+                      id="form-name"
+                      name="name"
+                      type="text"
+                      placeholder="Alex Mercer"
+                      required
+                      class="w-full rounded-xl border border-white/10 bg-zinc-900/90 px-4 py-3.5 text-sm text-white placeholder-zinc-500 outline-none transition-colors focus:border-amber-500 focus:ring-1 focus:ring-amber-500"
+                    />
+                  </div>
+
+                  <!-- Phone -->
+                  <div>
+                    <label for="form-phone" class="mb-2 block text-xs font-semibold uppercase tracking-wider text-zinc-300">
+                      Mobile Phone
+                    </label>
+                    <input
+                      id="form-phone"
+                      name="phone"
+                      type="tel"
+                      placeholder="(555) 234-5678"
+                      required
+                      class="w-full rounded-xl border border-white/10 bg-zinc-900/90 px-4 py-3.5 text-sm text-white placeholder-zinc-500 outline-none transition-colors focus:border-amber-500 focus:ring-1 focus:ring-amber-500"
+                    />
+                  </div>
+                </div>
+
+                <!-- Inline Validation Banner -->
+                <p id="form-error" class="hidden rounded-xl border border-red-500/40 bg-red-500/10 px-4 py-2.5 text-xs font-medium text-red-300"></p>
+
+                <button
+                  type="submit"
+                  class="btn-gold w-full rounded-xl py-4 font-display text-sm font-extrabold uppercase tracking-wider sm:text-base"
+                >
+                  Confirm Quote &amp; Reserve Slot
+                </button>
+              </form>
+
+              <!-- Sleek Animated Confirmation Card (Shown on Submit) -->
+              <div id="confirmation-card" style="display: none;" class="hidden rounded-2xl border border-amber-500/40 bg-zinc-950/90 p-6 sm:p-8 shadow-[0_0_50px_rgba(245,158,11,0.18)]">
+                <div class="flex items-start gap-4">
+                  <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-amber-500/15 border border-amber-500/40 text-amber-400">
+                    <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                    </svg>
+                  </div>
+                  <div>
+                    <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-amber-400">Quote Locked In</span>
+                    <h3 class="mt-1 font-display text-2xl font-extrabold text-white">Your Reservation Is Ready!</h3>
+                    <p class="mt-1 text-xs text-zinc-400">
+                      Tap below to send your booking details directly via SMS for instant dispatch confirmation in San Antonio, TX.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="mt-6 grid grid-cols-2 gap-3 rounded-xl border border-white/10 bg-white/[0.03] p-4 text-xs sm:text-sm">
+                  <div>
+                    <span class="block text-[11px] text-zinc-500">Client</span>
+                    <strong id="conf-name" class="text-white">—</strong>
+                  </div>
+                  <div>
+                    <span class="block text-[11px] text-zinc-500">Phone</span>
+                    <strong id="conf-phone" class="text-white">—</strong>
+                  </div>
+                  <div>
+                    <span class="block text-[11px] text-zinc-500">Vehicle Size</span>
+                    <strong id="conf-vehicle" class="text-white">—</strong>
+                  </div>
+                  <div>
+                    <span class="block text-[11px] text-zinc-500">Package</span>
+                    <strong id="conf-package" class="text-white">—</strong>
+                  </div>
+                  <div>
+                    <span class="block text-[11px] text-zinc-500">Preferred Date</span>
+                    <strong id="conf-date" class="text-white">—</strong>
+                  </div>
+                  <div>
+                    <span class="block text-[11px] text-zinc-500">Service Address / ZIP</span>
+                    <strong id="conf-address" class="text-white">—</strong>
+                  </div>
+                  <div>
+                    <span class="block text-[11px] text-zinc-500">Add-Ons</span>
+                    <strong id="conf-addons" class="text-white">None</strong>
+                  </div>
+                  <div>
+                    <span class="block text-[11px] text-zinc-500">Estimated Total</span>
+                    <strong id="conf-total" class="text-amber-400 font-display text-base">—</strong>
+                  </div>
+                </div>
+
+                <div class="mt-6 flex flex-col gap-3 sm:flex-row">
+                  <a
+                    id="sms-booking-btn"
+                    href="sms:(931) 374-0508"
+                    class="btn-gold flex-1 inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3.5 font-display text-sm font-extrabold uppercase tracking-wider"
+                  >
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+                    </svg>
+                    <span>Send Details via SMS</span>
+                  </a>
+                  <button
+                    id="edit-booking-btn"
+                    type="button"
+                    class="rounded-xl border border-white/15 bg-white/[0.04] px-5 py-3.5 text-xs font-semibold text-zinc-300 transition-colors hover:border-white/30 hover:text-white"
+                  >
+                    Edit Details
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. TRUST & REVIEWS SECTION -->
+    <section id="reviews" class="relative py-16 sm:py-24">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <!-- Trust Badges -->
+        <div class="reveal flex flex-wrap items-center justify-center gap-4">
+          <div class="glass-panel inline-flex items-center gap-3 rounded-full px-6 py-3 border-amber-500/25">
+            <span class="flex h-8 w-8 items-center justify-center rounded-full bg-amber-500/15 text-amber-400">
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+              </svg>
+            </span>
+            <span class="font-display text-sm font-bold text-white">100% Mobile (We Bring Water &amp; Power)</span>
+          </div>
+
+          <div class="glass-panel inline-flex items-center gap-3 rounded-full px-6 py-3 border-amber-500/25">
+            <span class="flex h-8 w-8 items-center justify-center rounded-full bg-amber-500/15 text-amber-400">
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+              </svg>
+            </span>
+            <span class="font-display text-sm font-bold text-white">Insured &amp; Certified</span>
+          </div>
+        </div>
+
+        <!-- Reviews Header -->
+        <div class="reveal mt-14 text-center">
+          <span class="text-xs font-bold uppercase tracking-[0.22em] text-amber-400">Verified Local Clients</span>
+          <h2 class="mt-2 font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+            Trusted by Enthusiasts Across San Antonio, TX
+          </h2>
+        </div>
+
+        <!-- 3 Realistic 5-Star Customer Reviews -->
+        <div class="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
+          <!-- Review 1 -->
+          <article class="reveal glass-panel flex flex-col justify-between rounded-3xl p-7 transition-all duration-300 hover:border-amber-500/35">
+            <div>
+              <div class="flex items-center justify-between">
+                <div class="flex gap-1 text-amber-400">
+                  <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                </div>
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-zinc-500">Google Review</span>
+              </div>
+              <p class="mt-4 text-sm leading-relaxed text-zinc-300">
+                “Booked the 5-Year Ceramic Coating for my Porsche 911 right in my driveway. They brought their own deionized water tank and whisper-quiet generator—the obsidian paint looks deeper than delivery day.”
+              </p>
+            </div>
+            <div class="mt-6 flex items-center gap-3 border-t border-white/10 pt-4">
+              <div class="flex h-10 w-10 items-center justify-center rounded-full bg-amber-500/15 font-display text-sm font-bold text-amber-400">
+                MV
+              </div>
+              <div>
+                <p class="font-display text-sm font-bold text-white">Marcus Vance</p>
+                <p class="text-xs text-zinc-400">San Antonio, TX Resident • Porsche 911</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Review 2 -->
+          <article class="reveal glass-panel flex flex-col justify-between rounded-3xl p-7 transition-all duration-300 hover:border-amber-500/35">
+            <div>
+              <div class="flex items-center justify-between">
+                <div class="flex gap-1 text-amber-400">
+                  <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                </div>
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-zinc-500">Google Review</span>
+              </div>
+              <p class="mt-4 text-sm leading-relaxed text-zinc-300">
+                “With two kids and a dog, our Range Rover interior was rough. The Full Detail &amp; Wax brought the cream leather back to a clean factory matte finish with zero chemical odor. Worth every penny.”
+              </p>
+            </div>
+            <div class="mt-6 flex items-center gap-3 border-t border-white/10 pt-4">
+              <div class="flex h-10 w-10 items-center justify-center rounded-full bg-amber-500/15 font-display text-sm font-bold text-amber-400">
+                ER
+              </div>
+              <div>
+                <p class="font-display text-sm font-bold text-white">Elena Rostova</p>
+                <p class="text-xs text-zinc-400">San Antonio, TX Resident • Range Rover</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Review 3 -->
+          <article class="reveal glass-panel flex flex-col justify-between rounded-3xl p-7 transition-all duration-300 hover:border-amber-500/35">
+            <div>
+              <div class="flex items-center justify-between">
+                <div class="flex gap-1 text-amber-400">
+                  <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                </div>
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-zinc-500">Google Review</span>
+              </div>
+              <p class="mt-4 text-sm leading-relaxed text-zinc-300">
+                “I loved knowing the exact price for my F-150 Raptor upfront with the size switcher. They arrived right on time at 7:30 AM while I worked from home in San Antonio, TX—fastest, cleanest detail I’ve ever had.”
+              </p>
+            </div>
+            <div class="mt-6 flex items-center gap-3 border-t border-white/10 pt-4">
+              <div class="flex h-10 w-10 items-center justify-center rounded-full bg-amber-500/15 font-display text-sm font-bold text-amber-400">
+                DT
+              </div>
+              <div>
+                <p class="font-display text-sm font-bold text-white">David Thorne</p>
+                <p class="text-xs text-zinc-400">San Antonio, TX Resident • Ford F-150 Raptor</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 7. CLEAN FOOTER -->
+  <footer class="relative z-10 border-t border-white/10 bg-zinc-950/80 backdrop-blur-xl">
+    <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 gap-8 md:grid-cols-3 md:items-center">
+        <!-- Brand -->
+        <div>
+          <span class="font-display text-xl font-extrabold tracking-wide text-white">Alpha Bravo Detailing</span>
+          <p class="mt-2 text-xs text-zinc-400">
+            Luxury Mobile Auto Detailing &amp; Ceramic Protection.
+          </p>
+        </div>
+
+        <!-- Service Area & Hours -->
+        <div class="space-y-1.5 text-sm text-zinc-300 md:text-center">
+          <p><span class="text-amber-400 font-semibold">Service Area:</span> San Antonio, TX &amp; Surrounding Areas</p>
+          <p><span class="text-amber-400 font-semibold">Hours:</span> 7 AM - 7 PM Daily</p>
+        </div>
+
+        <!-- Click-to-Call Phone -->
+        <div class="md:text-right">
+          <p class="text-xs uppercase tracking-wider text-zinc-500">Call or Text Dispatch</p>
+          <a
+            href="tel:(931) 374-0508"
+            class="mt-1 inline-flex items-center gap-2 font-display text-xl font-extrabold text-gold-gradient transition-opacity hover:opacity-80"
+          >
+            (931) 374-0508
+          </a>
+          <a href="mailto:workforitdetailservices@gmail.com" class="mt-1 block text-xs font-medium text-zinc-400 transition-colors hover:text-amber-400">workforitdetailservices@gmail.com</a>
+        </div>
+      </div>
+
+      <div class="mt-10 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 text-xs text-zinc-500 sm:flex-row">
+        <p>&copy; <span id="year"></span> Alpha Bravo Detailing. All rights reserved.</p>
+        <div class="flex gap-6">
+          <a href="#services" class="hover:text-amber-400 transition-colors">Packages</a>
+          <a href="#gallery" class="hover:text-amber-400 transition-colors">Gallery</a>
+          <a href="#booking" class="hover:text-amber-400 transition-colors">Book Now</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- VANILLA JAVASCRIPT: V2 BUILDER, SLIDER, BOOKING & AI QUOTE-TO-BOOK -->
+  <script>
+    (function () {
+      'use strict';
+
+      const VEHICLES = {
+        sedan: { label: 'Coupe / Sedan', surcharge: 0 },
+        suv: { label: 'Mid-Size SUV', surcharge: 30 },
+        truck: { label: 'Large Truck / 3-Row SUV', surcharge: 50 },
+      };
+
+      const PACKAGES = {
+        express: { name: 'Express Wash', base: 99, duration: '~1–1.5 hrs' },
+        interior: { name: 'Interior Deep Clean', base: 179, duration: '~2.5–3.5 hrs' },
+        full: { name: 'Full Detail & Wax', base: 249, duration: '~3.5–4.5 hrs' },
+        ceramic: { name: '5-Year Ceramic Coating', base: 599, duration: '~5–6 hrs' },
+      };
+
+      const ADDONS = {
+        sealant: { label: 'Ceramic Sealant', price: 49 },
+        pethair: { label: 'Pet Hair Removal', price: 39 },
+        engine: { label: 'Engine Bay Detail', price: 45 },
+      };
+
+      let activeVehicleKey = 'sedan';
+      const selectedAddons = new Set();
+
+      const sizeButtons = document.querySelectorAll('.size-btn');
+      const servicePrices = document.querySelectorAll('.service-price');
+      const vehicleTags = document.querySelectorAll('.vehicle-tag');
+      const selectPkgButtons = document.querySelectorAll('.select-pkg-btn');
+      const addonButtons = document.querySelectorAll('.addon-btn');
+
+      const formVehicle = document.getElementById('form-vehicle');
+      const formPackage = document.getElementById('form-package');
+      const formDate = document.getElementById('form-date');
+      const formAddress = document.getElementById('form-address');
+      const formName = document.getElementById('form-name');
+      const formPhone = document.getElementById('form-phone');
+      const formError = document.getElementById('form-error');
+      const bookingForm = document.getElementById('booking-form');
+
+      const summaryPkgName = document.getElementById('summary-pkg-name');
+      const summaryVehicleName = document.getElementById('summary-vehicle-name');
+      const summaryAddonsName = document.getElementById('summary-addons-name');
+      const summaryTotal = document.getElementById('summary-total');
+      const builderSummaryLabel = document.getElementById('builder-summary-label');
+      const builderTotal = document.getElementById('builder-total');
+
+      const confirmationCard = document.getElementById('confirmation-card');
+      const smsBookingBtn = document.getElementById('sms-booking-btn');
+      const editBookingBtn = document.getElementById('edit-booking-btn');
+
+      document.getElementById('year').textContent = new Date().getFullYear();
+      const today = new Date();
+      const todayStr = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+      formDate.min = todayStr;
+      formDate.value = todayStr;
+
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const iconOpen = document.getElementById('menu-icon-open');
+      const iconClose = document.getElementById('menu-icon-close');
+
+      function setMobileMenu(open) {
+        mobileMenu.classList.toggle('hidden', !open);
+        iconOpen.classList.toggle('hidden', open);
+        iconClose.classList.toggle('hidden', !open);
+        mobileMenuBtn.setAttribute('aria-expanded', String(open));
+      }
+      mobileMenuBtn.addEventListener('click', () => setMobileMenu(mobileMenu.classList.contains('hidden')));
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => link.addEventListener('click', () => setMobileMenu(false)));
+
+      function getAddonsTotal() {
+        let sum = 0;
+        selectedAddons.forEach((k) => { if (ADDONS[k]) sum += ADDONS[k].price; });
+        return sum;
+      }
+
+      function getAddonsLabel() {
+        if (selectedAddons.size === 0) return 'None';
+        return Array.from(selectedAddons).map((k) => ADDONS[k].label).join(', ');
+      }
+
+      function updateVehicleSize(sizeKey) {
+        if (!VEHICLES[sizeKey]) return;
+        activeVehicleKey = sizeKey;
+        const { label, surcharge } = VEHICLES[sizeKey];
+
+        sizeButtons.forEach((btn) => {
+          const isSelected = btn.dataset.size === sizeKey;
+          btn.classList.toggle('active', isSelected);
+          if (isSelected) {
+            btn.classList.add('bg-gradient-to-r', 'from-amber-400', 'to-amber-500', 'text-zinc-950', 'font-bold', 'shadow-[0_0_24px_rgba(245,158,11,0.35)]');
+            btn.classList.remove('text-zinc-300', 'hover:bg-white/[0.05]', 'hover:text-white');
+          } else {
+            btn.classList.remove('bg-gradient-to-r', 'from-amber-400', 'to-amber-500', 'text-zinc-950', 'font-bold', 'shadow-[0_0_24px_rgba(245,158,11,0.35)]');
+            btn.classList.add('text-zinc-300', 'hover:bg-white/[0.05]', 'hover:text-white');
+          }
+        });
+
+        servicePrices.forEach((priceEl) => {
+          const base = Number(priceEl.dataset.base || 0);
+          priceEl.textContent = `$${base + surcharge}`;
+          priceEl.classList.remove('price-animate');
+          void priceEl.offsetWidth;
+          priceEl.classList.add('price-animate');
+        });
+
+        vehicleTags.forEach((tagEl) => { tagEl.textContent = label; });
+        if (formVehicle.value !== sizeKey) formVehicle.value = sizeKey;
+        updateQuoteSummary();
+      }
+
+      function updateQuoteSummary() {
+        const vKey = formVehicle.value;
+        const pKey = formPackage.value;
+        const vehicle = VEHICLES[vKey] || VEHICLES.sedan;
+        const pkg = PACKAGES[pKey] || PACKAGES.full;
+        const addonsTotal = getAddonsTotal();
+        const total = pkg.base + vehicle.surcharge + addonsTotal;
+
+        summaryPkgName.textContent = pkg.name;
+        summaryVehicleName.textContent = `${vehicle.label} (+$${vehicle.surcharge})`;
+        summaryAddonsName.textContent = `Add-ons: ${getAddonsLabel()}${addonsTotal ? ` (+$${addonsTotal})` : ''}`;
+        summaryTotal.textContent = `$${total}`;
+
+        if (builderSummaryLabel) {
+          builderSummaryLabel.textContent = `${pkg.name} • ${vehicle.label}${selectedAddons.size ? ` + ${selectedAddons.size} add-on${selectedAddons.size > 1 ? 's' : ''}` : ''}`;
+        }
+        if (builderTotal) builderTotal.textContent = `$${total}`;
+        return total;
+      }
+
+      sizeButtons.forEach((btn) => btn.addEventListener('click', () => updateVehicleSize(btn.dataset.size)));
+
+      addonButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const key = btn.dataset.addon;
+          if (selectedAddons.has(key)) {
+            selectedAddons.delete(key);
+            btn.classList.remove('border-amber-400', 'bg-amber-500/15');
+            btn.classList.add('border-white/10', 'bg-white/[0.03]');
+          } else {
+            selectedAddons.add(key);
+            btn.classList.add('border-amber-400', 'bg-amber-500/15');
+            btn.classList.remove('border-white/10', 'bg-white/[0.03]');
+          }
+          updateQuoteSummary();
+        });
+      });
+
+      selectPkgButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          formPackage.value = btn.dataset.package;
+          formVehicle.value = activeVehicleKey;
+          updateQuoteSummary();
+          confirmationCard.style.display = 'none';
+          confirmationCard.classList.add('hidden');
+          bookingForm.classList.remove('hidden');
+          document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+
+      formVehicle.addEventListener('change', () => updateVehicleSize(formVehicle.value));
+      formPackage.addEventListener('change', updateQuoteSummary);
+
+      bookingForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        formError.classList.add('hidden');
+
+        const name = formName.value.trim();
+        const phone = formPhone.value.trim();
+        const address = formAddress.value.trim();
+        const dateVal = formDate.value;
+        const vKey = formVehicle.value;
+        const pKey = formPackage.value;
+
+        if (!dateVal || !address || !name || !phone) {
+          formError.textContent = 'Please enter your preferred date, service address/ZIP, full name, and mobile phone.';
+          formError.classList.remove('hidden');
+          return;
+        }
+
+        const vehicle = VEHICLES[vKey];
+        const pkg = PACKAGES[pKey];
+        const addonsText = getAddonsLabel();
+        const total = pkg.base + vehicle.surcharge + getAddonsTotal();
+
+        document.getElementById('conf-name').textContent = name;
+        document.getElementById('conf-phone').textContent = phone;
+        document.getElementById('conf-vehicle').textContent = vehicle.label;
+        document.getElementById('conf-package').textContent = pkg.name;
+        document.getElementById('conf-date').textContent = dateVal;
+        document.getElementById('conf-address').textContent = address;
+        document.getElementById('conf-addons').textContent = addonsText;
+        document.getElementById('conf-total').textContent = `$${total}`;
+
+        const smsText =
+          `Hi Alpha Bravo Detailing! I'd like to book a mobile detail in San Antonio, TX:\n` +
+          `• Name: ${name}\n` +
+          `• Phone: ${phone}\n` +
+          `• Address/ZIP: ${address}\n` +
+          `• Vehicle: ${vehicle.label}\n` +
+          `• Package: ${pkg.name}\n` +
+          `• Add-ons: ${addonsText}\n` +
+          `• Preferred Date: ${dateVal}\n` +
+          `• Estimated Quote: $${total}`;
+
+        smsBookingBtn.href = `sms:(931) 374-0508?body=${encodeURIComponent(smsText)}`;
+
+        bookingForm.classList.add('hidden');
+        confirmationCard.style.display = 'block';
+        confirmationCard.classList.remove('hidden');
+        confirmationCard.classList.remove('confirm-animate');
+        void confirmationCard.offsetWidth;
+        confirmationCard.classList.add('confirm-animate');
+      });
+
+      editBookingBtn.addEventListener('click', () => {
+        confirmationCard.style.display = 'none';
+        confirmationCard.classList.add('hidden');
+        bookingForm.classList.remove('hidden');
+      });
+
+      const baContainer = document.getElementById('ba-container');
+      const baBeforeWrap = document.getElementById('ba-before-wrap');
+      const baDivider = document.getElementById('ba-divider');
+      const baRange = document.getElementById('ba-range');
+
+      function setSliderPos(pct) {
+        const clamped = Math.max(5, Math.min(95, pct));
+        baBeforeWrap.style.clipPath = `inset(0 ${100 - clamped}% 0 0)`;
+        baDivider.style.left = `${clamped}%`;
+        baRange.value = String(Math.round(clamped));
+      }
+
+      if (baRange && baContainer) {
+        baRange.addEventListener('input', (e) => setSliderPos(Number(e.target.value)));
+        const updateFromPointer = (clientX) => {
+          const rect = baContainer.getBoundingClientRect();
+          setSliderPos(((clientX - rect.left) / rect.width) * 100);
+        };
+        let dragging = false;
+        baContainer.addEventListener('pointerdown', (e) => { dragging = true; updateFromPointer(e.clientX); });
+        window.addEventListener('pointermove', (e) => { if (dragging) updateFromPointer(e.clientX); });
+        window.addEventListener('pointerup', () => { dragging = false; });
+      }
+
+      if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        document.querySelectorAll('[data-tilt]').forEach((card) => {
+          card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            const rx = ((y - rect.height / 2) / (rect.height / 2)) * -6;
+            const ry = ((x - rect.width / 2) / (rect.width / 2)) * 6;
+            card.style.setProperty('--mx', `${x}px`);
+            card.style.setProperty('--my', `${y}px`);
+            card.style.transform = `rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-4px)`;
+          });
+          card.addEventListener('mouseleave', () => { card.style.transform = 'rotateX(0deg) rotateY(0deg) translateY(0px)'; });
+        });
+      }
+
+      const revealEls = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) { entry.target.classList.add('is-visible'); observer.unobserve(entry.target); }
+          });
+        }, { threshold: 0.12 });
+        revealEls.forEach((el) => observer.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add('is-visible'));
+      }
+
+      window.__studioBookLock = function (vehKey, pkgKey, dateStr) {
+        if (VEHICLES[vehKey]) updateVehicleSize(vehKey);
+        if (PACKAGES[pkgKey]) formPackage.value = pkgKey;
+        if (dateStr) formDate.value = dateStr;
+        updateQuoteSummary();
+        confirmationCard.style.display = 'none';
+        confirmationCard.classList.add('hidden');
+        bookingForm.classList.remove('hidden');
+        document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+        setTimeout(() => { if (formAddress) formAddress.focus(); }, 500);
+      };
+
+      updateQuoteSummary();
+    })();
+  </script>
+
+  <!-- AI QUOTE-TO-BOOK CONCIERGE WIDGET (100% OFFLINE JS) -->
+  <div id="ai-concierge-root" class="fixed bottom-5 right-5 z-50 flex flex-col items-end font-sans">
+    <div id="ai-chat-window" class="hidden mb-3 w-[calc(100vw-2.5rem)] max-w-[380px] overflow-hidden rounded-2xl border border-amber-500/30 bg-[#0b0b0f]/95 shadow-2xl shadow-black/80 backdrop-blur-xl transition-all duration-300">
+      <div class="flex items-center justify-between border-b border-white/10 bg-gradient-to-r from-zinc-900/90 via-[#14120d]/90 to-zinc-900/90 px-4 py-3">
+        <div class="flex items-center gap-2.5">
+          <span class="relative flex h-2.5 w-2.5">
+            <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-amber-400 opacity-75"></span>
+            <span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-amber-400"></span>
+          </span>
+          <div>
+            <p class="font-display text-sm font-bold tracking-wide text-white">Alpha Bravo Detailing AI</p>
+            <p class="text-[11px] text-amber-300/80">Instant Quote-to-Book • San Antonio, TX</p>
+          </div>
+        </div>
+        <button id="ai-close-btn" type="button" aria-label="Close AI Concierge" class="rounded-lg p-1.5 text-zinc-400 transition-colors hover:bg-white/10 hover:text-white">
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div id="ai-messages" class="flex max-h-[340px] min-h-[240px] flex-col gap-3 overflow-y-auto p-4 text-sm text-zinc-200"></div>
+
+      <div id="ai-chips" class="flex flex-wrap gap-1.5 border-t border-white/10 bg-white/[0.02] px-3 py-2.5">
+        <button type="button" data-q="SUV / Truck Prices?" class="ai-chip rounded-full border border-amber-500/30 bg-amber-500/10 px-2.5 py-1 text-xs font-medium text-amber-300 transition hover:bg-amber-500/20">SUV / Truck Prices?</button>
+        <button type="button" data-q="Ceramic Coating?" class="ai-chip rounded-full border border-amber-500/30 bg-amber-500/10 px-2.5 py-1 text-xs font-medium text-amber-300 transition hover:bg-amber-500/20">Ceramic Coating?</button>
+        <button type="button" data-q="Do you bring water?" class="ai-chip rounded-full border border-amber-500/30 bg-amber-500/10 px-2.5 py-1 text-xs font-medium text-amber-300 transition hover:bg-amber-500/20">Do you bring water?</button>
+        <button type="button" data-q="Book Now" class="ai-chip rounded-full border border-amber-400 bg-gradient-to-r from-amber-500 to-yellow-500 px-2.5 py-1 text-xs font-bold text-black transition hover:brightness-110">Book Now</button>
+      </div>
+
+      <form id="ai-form" class="flex items-center gap-2 border-t border-white/10 bg-black/40 p-2.5">
+        <input id="ai-input" type="text" placeholder="Ask prices, ceramic, pet hair, or date..." autocomplete="off" class="w-full rounded-xl border border-white/10 bg-white/[0.05] px-3 py-2 text-xs text-white placeholder-zinc-500 focus:border-amber-400/60 focus:outline-none" />
+        <button type="submit" aria-label="Send message" class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-r from-amber-400 to-yellow-500 text-black transition hover:brightness-110">
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </button>
+      </form>
+    </div>
+
+    <button id="ai-toggle-btn" type="button" class="group flex items-center gap-2.5 rounded-full border border-amber-400/50 bg-[#0b0b0f]/95 px-4 py-3 text-sm font-semibold text-white shadow-xl shadow-black/70 backdrop-blur-md transition-all duration-300 hover:border-amber-400 hover:shadow-amber-500/20">
+      <span class="relative flex h-2.5 w-2.5">
+        <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-amber-400 opacity-75"></span>
+        <span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-amber-400"></span>
+      </span>
+      <span class="bg-gradient-to-r from-amber-200 via-amber-400 to-yellow-200 bg-clip-text font-display tracking-wide text-transparent">AI Quote Assistant</span>
+    </button>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const BIZ = 'Alpha Bravo Detailing';
+      const CITY = 'San Antonio, TX';
+      const PHONE = '(931) 374-0508';
+
+      const VEHICLES = {
+        sedan: { label: 'Coupe / Sedan', surcharge: 0 },
+        suv: { label: 'Mid-Size SUV', surcharge: 30 },
+        truck: { label: 'Large Truck / 3-Row SUV', surcharge: 50 }
+      };
+
+      const PACKAGES = {
+        express: { name: 'Express Wash', base: 99, duration: '~1–1.5 hrs' },
+        interior: { name: 'Interior Deep Clean', base: 179, duration: '~2.5–3.5 hrs' },
+        full: { name: 'Full Detail & Wax', base: 249, duration: '~3.5–4.5 hrs' },
+        ceramic: { name: '5-Year Ceramic Coating', base: 599, duration: '~5–6 hrs' }
+      };
+
+      const toggleBtn = document.getElementById('ai-toggle-btn');
+      const closeBtn = document.getElementById('ai-close-btn');
+      const chatWin = document.getElementById('ai-chat-window');
+      const msgBox = document.getElementById('ai-messages');
+      const form = document.getElementById('ai-form');
+      const input = document.getElementById('ai-input');
+      const chips = document.querySelectorAll('.ai-chip');
+
+      let greeted = false;
+      const today = new Date();
+      const defaultDate = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+      let bookingState = { vehicle: 'sedan', pkg: 'full', date: defaultDate };
+
+      function appendBubble(html, isUser) {
+        const wrap = document.createElement('div');
+        wrap.className = isUser ? 'flex justify-end' : 'flex justify-start';
+        const b = document.createElement('div');
+        b.className = isUser
+          ? 'max-w-[85%] rounded-2xl rounded-br-sm bg-gradient-to-r from-amber-400 to-yellow-500 px-3.5 py-2 text-xs font-medium text-black shadow'
+          : 'max-w-[88%] rounded-2xl rounded-bl-sm border border-white/10 bg-white/[0.06] px-3.5 py-2.5 text-xs leading-relaxed text-zinc-200';
+        b.innerHTML = html;
+        wrap.appendChild(b);
+        msgBox.appendChild(wrap);
+        msgBox.scrollTop = msgBox.scrollHeight;
+      }
+
+      function openChat() {
+        chatWin.classList.remove('hidden');
+        if (!greeted) {
+          greeted = true;
+          appendBubble(
+            `Welcome to <strong class="text-amber-300">${BIZ}</strong>! Tell me your vehicle size &amp; package (or tap <strong>Book Now</strong>) for an instant price + time quote in <strong>${CITY}</strong>.`,
+            false
+          );
+        }
+        setTimeout(() => input.focus(), 100);
+      }
+
+      function showQuoteWithLock(vehKey, pkgKey, dateStr) {
+        bookingState = { vehicle: vehKey, pkg: pkgKey, date: dateStr || defaultDate };
+        const v = VEHICLES[vehKey];
+        const p = PACKAGES[pkgKey];
+        const total = p.base + v.surcharge;
+        appendBubble(
+          `<strong>Instant Quote:</strong> $${total} • <strong>Est. Time:</strong> ${p.duration}<br>${p.name} for <strong>${v.label}</strong> (${bookingState.date}).<br>` +
+          `<button type="button" data-lock-book="1" class="mt-2 inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-500 px-3 py-2 text-xs font-bold text-black shadow hover:brightness-110">Lock Price &amp; Book Now &rarr;</button>`,
+          false
+        );
+      }
+
+      function startBookingFlow() {
+        const btns = Object.entries(VEHICLES)
+          .map(([k, v]) => `<button type="button" data-book-veh="${k}" class="mt-1.5 mr-1.5 rounded-lg border border-amber-400/40 bg-amber-500/10 px-2.5 py-1.5 text-[11px] font-semibold text-amber-300 hover:bg-amber-500/20">${v.label} (+$${v.surcharge})</button>`)
+          .join('');
+        appendBubble(`<strong>Step 1 of 3:</strong> Tap your vehicle size:<div class="mt-1 flex flex-wrap">${btns}</div>`, false);
+      }
+
+      function showPackageStep(vehKey) {
+        bookingState.vehicle = vehKey;
+        const s = VEHICLES[vehKey].surcharge;
+        const btns = Object.entries(PACKAGES)
+          .map(([k, p]) => `<button type="button" data-book-pkg="${k}" class="mt-1.5 mr-1.5 rounded-lg border border-amber-400/40 bg-amber-500/10 px-2.5 py-1.5 text-[11px] font-semibold text-amber-300 hover:bg-amber-500/20">${p.name} ($${p.base + s})</button>`)
+          .join('');
+        appendBubble(`Got it—<strong>${VEHICLES[vehKey].label}</strong>.<br><strong>Step 2 of 3:</strong> Pick your package:<div class="mt-1 flex flex-wrap">${btns}</div>`, false);
+      }
+
+      function showDateStep(pkgKey) {
+        bookingState.pkg = pkgKey;
+        const tmrw = new Date(Date.now() + 86400000);
+        const tmrwStr = `${tmrw.getFullYear()}-${String(tmrw.getMonth() + 1).padStart(2, '0')}-${String(tmrw.getDate()).padStart(2, '0')}`;
+        appendBubble(
+          `<strong>Step 3 of 3:</strong> Pick preferred date:<div class="mt-1.5 flex flex-wrap gap-1.5">` +
+          `<button type="button" data-book-date="${defaultDate}" class="rounded-lg border border-amber-400/40 bg-amber-500/10 px-2.5 py-1.5 text-[11px] font-semibold text-amber-300 hover:bg-amber-500/20">Today (${defaultDate})</button>` +
+          `<button type="button" data-book-date="${tmrwStr}" class="rounded-lg border border-amber-400/40 bg-amber-500/10 px-2.5 py-1.5 text-[11px] font-semibold text-amber-300 hover:bg-amber-500/20">Tomorrow (${tmrwStr})</button></div>`,
+          false
+        );
+      }
+
+      function replyToQuery(raw) {
+        const q = raw.toLowerCase().trim();
+        if (!q) return;
+
+        let detVeh = /\b(truck|f-150|f150|silverado|ram|tahoe|suburban|3-row)\b/.test(q) ? 'truck'
+                   : /\b(suv|crossover|jeep|explorer|4runner)\b/.test(q) ? 'suv'
+                   : /\b(sedan|coupe|car|civic|camry|model 3|mustang|porsche)\b/.test(q) ? 'sedan' : null;
+        let detPkg = /\b(ceramic|9h|coating)\b/.test(q) ? 'ceramic'
+                   : /\b(interior|stain|pet|dog|hair|odor|smell|leather|steam)\b/.test(q) ? 'interior'
+                   : /\b(express|quick wash|basic wash)\b/.test(q) ? 'express'
+                   : /\b(full detail|wax)\b/.test(q) ? 'full' : null;
+
+        if (detVeh && detPkg) {
+          showQuoteWithLock(detVeh, detPkg, defaultDate);
+          return;
+        }
+        if (/\b(book|schedule|appointment|reserve|book now)\b/.test(q)) {
+          startBookingFlow();
+          return;
+        }
+        if (/\b(interior|stain|pet|dog|hair|odor|smell|carpet|leather|steam|clean)\b/.test(q)) {
+          appendBubble(
+            `Our <strong>Interior Deep Clean</strong> ($179 Sedan / $209 SUV / $229 Truck • ~2.5–3.5 hrs) includes hot-water extraction, steam sanitization &amp; leather care. Add Pet Hair Removal for +$39 in our Add-Ons Builder!`,
+            false
+          );
+          return;
+        }
+        if (/\b(ceramic|coating|ppf|paint|gloss|wax|sealant)\b/.test(q)) {
+          appendBubble(
+            `Our <strong>5-Year Ceramic Coating</strong> ($599 Sedan / $629 SUV / $649 Truck • ~5–6 hrs) includes clay-bar decontamination, 1-step polish &amp; 9H hydrophobic UV protection.`,
+            false
+          );
+          return;
+        }
+        if (/\b(water|power|electric|electricity|generator|hose|outlet|mobile|self-contained)\b/.test(q)) {
+          appendBubble(
+            `Yes! We are <strong>100% mobile &amp; self-contained</strong> in <strong>${CITY}</strong>—we bring deionized spot-free water &amp; quiet power right to your driveway or office.`,
+            false
+          );
+          return;
+        }
+        if (/\b(time|long|duration|hours|take)\b/.test(q)) {
+          appendBubble(
+            `Typical times: <strong>Express Wash</strong> ~1–1.5 hrs, <strong>Interior Deep Clean</strong> ~2.5–3.5 hrs, <strong>Full Detail &amp; Wax</strong> ~3.5–4.5 hrs, and <strong>5-Year Ceramic Coating</strong> ~5–6 hrs.`,
+            false
+          );
+          return;
+        }
+        if (/\b(location|area|where|city|hours|open|when|serve)\b/.test(q)) {
+          appendBubble(
+            `We serve <strong>${CITY}</strong> and surrounding areas daily 7 AM – 7 PM with mobile dispatch. Call or text <strong>${PHONE}</strong>!`,
+            false
+          );
+          return;
+        }
+        if (/\b(suv|truck|price|prices|pricing|cost|much|rate|rates|package|packages|wash|detail|quote)\b/.test(q)) {
+          appendBubble(
+            `<strong>${BIZ} Pricing:</strong><br>• <strong>Express Wash:</strong> $99 | $129 SUV | $149 Truck (~1–1.5h)<br>• <strong>Interior Deep Clean:</strong> $179 | $209 | $229 (~2.5–3.5h)<br>• <strong>Full Detail &amp; Wax:</strong> $249 | $279 | $299 (~3.5–4.5h)<br>• <strong>5-Year Ceramic:</strong> $599 | $629 | $649 (~5–6h)<br><span class="text-zinc-400">Tap "Book Now" below to lock your price!</span>`,
+            false
+          );
+          return;
+        }
+
+        appendBubble(
+          `I'm the virtual assistant for <strong>${BIZ}</strong>—I can only help with detailing packages, pricing, and bookings! For anything else, tap below to reach our team directly.<br><a href="sms:${PHONE}" class="mt-2 inline-flex items-center gap-1.5 rounded-xl border border-amber-400/50 bg-amber-500/15 px-3 py-1.5 text-xs font-semibold text-amber-300 hover:bg-amber-500/25">Text ${PHONE}</a>`,
+          false
+        );
+      }
+
+      toggleBtn.addEventListener('click', () => {
+        if (chatWin.classList.contains('hidden')) openChat();
+        else chatWin.classList.add('hidden');
+      });
+      closeBtn.addEventListener('click', () => chatWin.classList.add('hidden'));
+
+      chips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          const q = chip.getAttribute('data-q');
+          appendBubble(q, true);
+          replyToQuery(q);
+        });
+      });
+
+      msgBox.addEventListener('click', (e) => {
+        const vehBtn = e.target.closest('[data-book-veh]');
+        if (vehBtn) {
+          const v = vehBtn.getAttribute('data-book-veh');
+          appendBubble(VEHICLES[v].label, true);
+          showPackageStep(v);
+          return;
+        }
+        const pkgBtn = e.target.closest('[data-book-pkg]');
+        if (pkgBtn) {
+          const p = pkgBtn.getAttribute('data-book-pkg');
+          appendBubble(PACKAGES[p].name, true);
+          showDateStep(p);
+          return;
+        }
+        const dateBtn = e.target.closest('[data-book-date]');
+        if (dateBtn) {
+          const d = dateBtn.getAttribute('data-book-date');
+          appendBubble(d, true);
+          showQuoteWithLock(bookingState.vehicle, bookingState.pkg, d);
+          return;
+        }
+        const lockBtn = e.target.closest('[data-lock-book]');
+        if (lockBtn) {
+          chatWin.classList.add('hidden');
+          if (typeof window.__studioBookLock === 'function') {
+            window.__studioBookLock(bookingState.vehicle, bookingState.pkg, bookingState.date);
+          }
+        }
+      });
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const val = input.value.trim();
+        if (!val) return;
+        input.value = '';
+        appendBubble(val.replace(/</g, '&lt;').replace(/>/g, '&gt;'), true);
+        replyToQuery(val);
+      });
+    })();
+  </script>
+</body>
+</html>
